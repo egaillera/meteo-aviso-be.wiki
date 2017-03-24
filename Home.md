@@ -6,6 +6,8 @@ To run MeteoAviso database: `docker run --name meteo-aviso-postgres -e POSTGRES_
 
 To run MeteoAviso backend: `docker run -p 9090:9090 -p 9091:9091 --name meteo-aviso-be --link meteo-aviso-postgres:postgres -d meteo-aviso-be`
 
+To run MeteoAviso data collector: `docker run -e "ENV=COLLECTOR" --name meteo-aviso-collector --link meteo-aviso-postgres:postgres -d meteo-aviso-be`
+
 To open ports in the Azure environment:
 * Go to the Virtual Machine
 * Go to Endpoints menu
