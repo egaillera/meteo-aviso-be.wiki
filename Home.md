@@ -4,11 +4,13 @@ To create meteo-aviso-be image: `docker build -t meteo-aviso-be:latest github.co
 
 To run different containers
 
-* MeteoAviso database: `docker run --name meteo-aviso-postgres -e POSTGRES_USER=meteo -e POSTGRES_PASSWORD=<password> -e POSTGRES_DB=meteo -d postgres`
+* Data container to only hold data: `docker run --name pgdata postgres echo "data only"`
 
-* MeteoAviso backend: `docker run -p 9090:9090 -p 9091:9091 --name meteo-aviso-be --link meteo-aviso-postgres:postgres -d meteo-aviso-be`
+* MeteoAviso database (**remove -d for systemd service files**): `docker run --name meteo-aviso-postgres -e POSTGRES_USER=meteo -e POSTGRES_PASSWORD=<password> -e POSTGRES_DB=meteo --volumes-from pgdata -d postgres`
 
-* MeteoAviso data collector: `docker run -e "ENV=COLLECTOR" --name meteo-aviso-collector --link meteo-aviso-postgres:postgres -d meteo-aviso-be`
+* MeteoAviso backend (**remove -d for systemd service files**): `docker run -p 9090:9090 -p 9091:9091 --name meteo-aviso-be --link meteo-aviso-postgres:postgres -d meteo-aviso-be`
+
+* MeteoAviso data collector (**remove -d for systemd service files**): `docker run -e "ENV=COLLECTOR" --name meteo-aviso-collector --link meteo-aviso-postgres:postgres -d meteo-aviso-be`
 
 To open ports in the Azure environment:
 * Go to the Virtual Machine
