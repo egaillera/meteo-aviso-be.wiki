@@ -4,7 +4,7 @@ To create meteo-aviso-be image: `docker build -t meteo-aviso-be:latest github.co
 
 To run different containers
 
-* Data container to only hold data: `docker run --name pgdata postgres echo "data only"`
+* Data container to only hold data (check https://blog.danivovich.com/2015/06/29/running-postgres-in-docker/): `docker run --name pgdata postgres echo "data only"`
 
 * MeteoAviso database (**remove -d for systemd service files**): `docker run --name meteo-aviso-postgres -e POSTGRES_USER=meteo -e POSTGRES_PASSWORD=<password> -e POSTGRES_DB=meteo --volumes-from pgdata -d postgres`
 
