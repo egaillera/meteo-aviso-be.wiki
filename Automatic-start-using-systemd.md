@@ -1,4 +1,9 @@
-Example:
+To start/stop meteo-aviso-be services:
+
+* Data collector: `sudo systemctl [start|stop] docker-meteoaviso_cl`
+* Web server: `sudo systemctl [start|stop] docker-meteoaviso_be`
+
+Example of a service configuration file in _/etc/systemd/system:_
 
 `[Unit]`
 
