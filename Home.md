@@ -17,4 +17,8 @@ To open ports in the Azure environment:
 * Go to Endpoints menu
 * Add or change the endpoint
 
+To test connection:
+
+`curl meteoaviso.cloudapp.net:9090`
+
 ### [Connection to Postgres](Postgres)
