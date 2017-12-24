@@ -1,3 +1,3 @@
 * Activate virtulanenv environment 
 * Move to the app directory
-* Execute `python main.py`
+* Execute `python3 main.py`
