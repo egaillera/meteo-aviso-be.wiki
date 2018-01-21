@@ -17,6 +17,11 @@ To open ports in the Azure environment:
 * Go to Endpoints menu
 * Add or change the endpoint
 
+To run collector interactively:
+* Run `docker run -it --link meteo-aviso-postgres:postgres meteo-aviso-be /bin/bash`
+* Execute `export ENV=COLLECTOR`
+* Run `../start.sh` from the app directory
+
 To test connection:
 
 `curl meteoaviso.cloudapp.net:9090`
