@@ -6,5 +6,5 @@ To connect to Postgres database: `docker run -it --rm --link meteo-aviso-postgre
 
 To re-create the database:
 * Run manually the meteo-aviso-be container: `docker run -p 9090:9090 -p 9091:9091 --name meteo-aviso-be --link meteo-aviso-postgres:postgres -d meteo-aviso-be`
-* Run a bash shell in the running container: `docker exec -i -t <id> /bin/bash`
+* Run a bash shell in the running container: `docker exec -it meteo-aviso-be /bin/bash`
 * Run `python3 scripts/create_db.py`
