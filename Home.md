@@ -10,7 +10,7 @@ To run different containers
 
 * MeteoAviso backend (**remove -d for systemd service files**): `docker run -p 9090:9090 -p 9091:9091 --name meteo-aviso-be --link meteo-aviso-postgres:postgres -d meteo-aviso-be`
 
-* MeteoAviso data collector (**remove -d for systemd service files**): `docker run -e "ENV=COLLECTOR" --name meteo-aviso-collector --link meteo-aviso-postgres:postgres -d meteo-aviso-be`
+* MeteoAviso data collector (**remove -d for systemd service files**): `docker run -e "ENV=COLLECTOR" --name meteo-aviso-collector --link meteo-aviso-postgres:postgres -d meteo-aviso-be`. Optionally, add `-e "METEOCLIMATIC=True"` in case loading of Meteoclimatic stations is needed
 
 To open ports in the Azure environment:
 * Go to the Virtual Machine
