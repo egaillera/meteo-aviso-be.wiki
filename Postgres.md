@@ -9,6 +9,8 @@ To re-create the database:
 * Log in as postgres user: `su - postgres`
 * Connect to the database: `psql`
 * Delete the database: `drop database meteo;`
+* Create again the database: `create database meteo;`
+* Grant privileges to user meteo: `grant all privileges on database meteo to meteo;`
 * If it's not already running, run manually the meteo-aviso-be container: `docker run -p 9090:9090 -p 9091:9091 --name meteo-aviso-be --link meteo-aviso-postgres:postgres -d meteo-aviso-be`
 * Run a bash shell in the running container: `docker exec -it meteo-aviso-be /bin/bash`
 * Run `python3 scripts/create_db.py`
