@@ -1,4 +1,4 @@
-## # New images
+## New images
 For this architecture, doesn't work the official Python and Postgres docker images. Images to be used:
 * resin/raspberrypi3-python for Python
 * tobi312/rpi-postgresql
@@ -8,4 +8,4 @@ Lot of problems to build them from the Raspberry. To avoid it, it's possible to 
 * Copy tar file to the Raspberry
 * `docker load -i rpipostgresql.tar`
 
-## # Installing the Postgresql Database
+## Installing the Postgresql Database
