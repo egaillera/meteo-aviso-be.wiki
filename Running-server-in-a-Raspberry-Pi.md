@@ -29,3 +29,4 @@ ExecStopPost=/usr/bin/docker rm -f meteo-aviso-postgres
 [Install]
 WantedBy=default.target
 ```
+* Once is up&running, connect to the metro-aviso-postgres container to create the database as explained in [Connection to Postgres](Postgres)
