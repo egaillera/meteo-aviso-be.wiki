@@ -5,7 +5,7 @@ But we need to build the other one:
 * Use arm32v7/ubuntu as base image: `docker pull arm32v7/ubuntu`
 * Run the container: `docker run --name rpi-python3 -it arm32v7/ubuntu:latest /bin/bash`
 * Update the installer: `apt-get update`
-* Install python3: `apt-get python3`
+* Install python3: `apt-get install python3`
 * Install pip3: `apt-get install python3-pip`
 * Install dev environment for posters: `apt-get install libpq-dev`
 * Install scipy: `apt-get install python3-scipy`
