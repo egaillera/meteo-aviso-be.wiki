@@ -1,7 +1,20 @@
 ## New images
 For this architecture, doesn't work the official Python and Postgres docker images. Images to be used:
-* resin/raspberrypi3-python for Python
 * tobi312/rpi-postgresql
+* egaillera/rpi-python3. 
+
+To build this one:
+* Use arm32v7/ubuntu as base image: `docker pull arm32v7/ubuntu`
+* Run the container: `docker run --name rpi-python3 -it arm32v7/ubuntu:latest /bin/bash`
+* Update the installer: `apt-get update`
+* Install python3: `apt-get python3`
+* Install pip3: `apt-get install python3-pip`
+* Install dev environment for posters: `apt-get install libpq-dev´
+* Install scipy: `apt-get install python3-scipy`
+* Exit the container and commit the changes: `docker commit -m "Added another rpi Python server" -a "E. Garcia" rpi-python3 egaillera/rpi-python3:latest`
+* Log in the docker hub: `docker login`
+* Push the image to the hub: `docker push egaillera/rpi-python3`
+
 Lot of problems to build them from the Raspberry. To avoid it, it's possible to pull them in another machine, and then copy the images, like this (same commands fro the python image):
 * `docker pull tobi312/rpi-postgresql`
 * `docker save -o ./rpipostgres.tar tobi312/rpi-postgresql`
