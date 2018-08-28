@@ -1,4 +1,4 @@
-To connect to Postgres database: `docker run -it --rm --link meteo-aviso-postgres:postgres postgres psql -h postgres -U meteo`
+To connect to Postgres database: `docker run -it --rm --link meteo-aviso-postgres:postgres postgres psql -h postgres -U meteo` (Use `docker run -it --rm --link meteo-aviso-postgres:postgres tobi312/rpi-postgresql psql -h postgres -U meteo` in a rpi environment)
 * Use \l to list databases
 * Use \c meteo to connect to database
 * Use \d to list tables
