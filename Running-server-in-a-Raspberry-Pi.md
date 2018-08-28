@@ -7,7 +7,7 @@ But we need to build the other one:
 * Update the installer: `apt-get update`
 * Install python3: `apt-get python3`
 * Install pip3: `apt-get install python3-pip`
-* Install dev environment for posters: `apt-get install libpq-dev´
+* Install dev environment for posters: `apt-get install libpq-dev`
 * Install scipy: `apt-get install python3-scipy`
 * Exit the container and commit the changes: `docker commit -m "Added another rpi Python server" -a "E. Garcia" rpi-python3 egaillera/rpi-python3:latest`
 * Log in the docker hub: `docker login`
