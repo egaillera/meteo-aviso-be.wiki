@@ -9,3 +9,6 @@
 
 * Build the image file from the meteo-aviso-be directory: `docker build -t meteo-aviso-be:latest .`
 * Run the container as explained in the Home page
+
+# Running in dev environment with uWSGI
+Instead of using the start.sh script, run it manually: `uwsgi --http 0.0.0.0:9090 --wsgi-file /Users/egi/work/VirtualEnvs/meteo-aviso-be/app/main.py --callable app --stats 0.0.0.0:9091 -H /Users/egi/work/VirtualEnvs/meteo-aviso-be`
