@@ -10,6 +10,7 @@ But we need to build the other one:
 * Install dev environment for Postgresql: `apt-get install libpq-dev`
 * Install scipy: `apt-get install python3-scipy`
 * Install uwsgi: `apt-get install uwsgi`
+* Install uwsgi plugins: `apt-get install uwsgi-plugin-python3`
 * Exit the container and commit the changes: `docker commit -m "Added another rpi Python server" -a "E. Garcia" rpi-python3 egaillera/rpi-python3:latest`
 * Log in the docker hub: `docker login`
 * Push the image to the hub: `docker push egaillera/rpi-python3`
