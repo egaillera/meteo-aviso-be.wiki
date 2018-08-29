@@ -1,7 +1,7 @@
 ## New images
 For this architecture, doesn't work the official Python and Postgres docker images. For Postgresql, there is one image that works: **tobi312/rpi-postgresql**
 
-But we need to build the other one:
+But we need to build another one for the Flask server:
 * Use arm32v7/ubuntu as base image: `docker pull arm32v7/ubuntu`
 * Run the container: `docker run --name rpi-python3 -it arm32v7/ubuntu:latest /bin/bash`
 * Update the installer: `apt-get update`
