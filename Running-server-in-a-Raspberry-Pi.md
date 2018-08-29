@@ -44,3 +44,6 @@ ExecStopPost=/usr/bin/docker rm -f meteo-aviso-postgres
 WantedBy=default.target
 ```
 * Once is up&running, connect to the metro-aviso-postgres container to create the database as explained in [Connection to Postgres](Postgres)
+
+# Running the web server
+`uwsgi --plugin /usr/lib/uwsgi/plugins/http_plugin.so --plugin /usr/lib/uwsgi/plugins/python3_plugin.so --http 0.0.0.0:9090 --wsgi-file /home/meteo/meteo-aviso-be/app/main.py --callable app --stats 0.0.0.0:9091`
