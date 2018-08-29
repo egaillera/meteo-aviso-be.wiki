@@ -7,6 +7,7 @@ But we need to build another one for the Flask server:
 * Update the installer: `apt-get update`
 * Install python3: `apt-get install python3`
 * Install pip3: `apt-get install python3-pip`
+* Create symbolic links: python3--> python and pip3-->pip
 * Install dev environment for Postgresql: `apt-get install libpq-dev`
 * Install scipy: `apt-get install python3-scipy`
 * Install uwsgi: `apt-get install uwsgi`
