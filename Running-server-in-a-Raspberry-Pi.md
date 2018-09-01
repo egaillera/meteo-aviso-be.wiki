@@ -46,5 +46,7 @@ WantedBy=default.target
 ```
 * Once is up&running, connect to the metro-aviso-postgres container to create the database as explained in [Connection to Postgres](Postgres)
 
-# Running the web server
-`uwsgi --plugin /usr/lib/uwsgi/plugins/http_plugin.so --plugin /usr/lib/uwsgi/plugins/python3_plugin.so --http 0.0.0.0:9090 --wsgi-file /home/meteo/meteo-aviso-be/app/main.py --callable app --stats 0.0.0.0:9091`
+## Running the web server
+* Download the repo to the Raspberry: `git clone https://github.com/egaillera/meteo-aviso-be`
+* Remove for the requirements file uwsgi, scipy, numpy
+* The start of uWSGI in the starts.h scripts should be modifies: `uwsgi --plugin /usr/lib/uwsgi/plugins/http_plugin.so --plugin /usr/lib/uwsgi/plugins/python3_plugin.so --http 0.0.0.0:9090 --wsgi-file /home/meteo/meteo-aviso-be/app/main.py --callable app --stats 0.0.0.0:9091`
