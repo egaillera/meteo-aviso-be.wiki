@@ -49,6 +49,6 @@ WantedBy=default.target
 ## Running the web server
 * Download the repo to the Raspberry: `git clone https://github.com/egaillera/meteo-aviso-be`
 * Remove for the requirements file uwsgi, scipy, numpy
-* The start of uWSGI in the starts.h scripts should be modifies: `uwsgi --plugin /usr/lib/uwsgi/plugins/http_plugin.so --plugin /usr/lib/uwsgi/plugins/python3_plugin.so --http 0.0.0.0:9090 --wsgi-file /home/meteo/meteo-aviso-be/app/main.py --callable app --stats 0.0.0.0:9091`
+* The start of uWSGI in the start.sh script should be modified: `uwsgi --plugin /usr/lib/uwsgi/plugins/http_plugin.so --plugin /usr/lib/uwsgi/plugins/python3_plugin.so --http 0.0.0.0:9090 --wsgi-file /home/meteo/meteo-aviso-be/app/main.py --callable app --stats 0.0.0.0:9091`
 * Change first line of Docker file to `FROM egaillera/rpi-python3`before building the image
 * Build the meteo-aviso-be image: `docker build -t meteo-aviso-be:latest .`
