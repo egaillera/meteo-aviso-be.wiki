@@ -1,7 +1,7 @@
 ## New images
 For this architecture, doesn't work the official Python and Postgres docker images. For Postgresql, there is one image that works: **tobi312/rpi-postgresql**
 
-But we need to build another one for the Flask server:
+But we need to build another one for the Flask server, using an ubuntu base image:
 * Use arm32v7/ubuntu as base image: `docker pull arm32v7/ubuntu`
 * Run the container: `docker run --name rpi-python3 -it arm32v7/ubuntu:latest /bin/bash`
 * Update the installer: `apt-get update`
@@ -17,7 +17,8 @@ But we need to build another one for the Flask server:
 * Log in the docker hub: `docker login`
 * Push the image to the hub: `docker push egaillera/rpi-python3`
 
-Lot of problems to build them from the Raspberry. To avoid it, it's possible to pull them in another machine, and then copy the images, like this (same commands fro the python image):
+I had lot of problems to download (`docker pull`) the base images to the Raspberry. A workaround
+is to pull them in another machine and then copy the images to the Raspberry, like this (same commands will work for the python image):
 * `docker pull tobi312/rpi-postgresql`
 * `docker save -o ./rpipostgres.tar tobi312/rpi-postgresql`
 * Copy tar file to the Raspberry
@@ -44,7 +45,7 @@ ExecStopPost=/usr/bin/docker rm -f meteo-aviso-postgres
 [Install]
 WantedBy=default.target
 ```
-* Once is up&running, connect to the metro-aviso-postgres container to create the database as explained in [Connection to Postgres](Postgres)
+* Once is up&running, connect to the meteo-aviso-postgres container to create the database as explained in [Connection to Postgres](Postgres)
 
 ## Running the web server
 * Download the repo to the Raspberry: `git clone https://github.com/egaillera/meteo-aviso-be`
