@@ -17,6 +17,8 @@ But we need to build another one for the Flask server, using an ubuntu base imag
 * Log in the docker hub: `docker login`
 * Push the image to the hub: `docker push egaillera/rpi-python3`
 
+This can be built using the dockerfile _Dockerfile_rpi_python3_ as well
+
 I had lot of problems to download (`docker pull`) the base images to the Raspberry. A workaround
 is to pull them in another machine and then copy the images to the Raspberry, like this (same commands will work for the python image):
 * `docker pull tobi312/rpi-postgresql`
