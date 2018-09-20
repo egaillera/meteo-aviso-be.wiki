@@ -2,9 +2,9 @@ We're using several base images to build the final meteo-aviso-be image.
 
 ## x86 images (for Azure)
 * Use _dockerfiles/Dockerfile_meteoaviso_base_ to build a base image with the MeteoAviso dependencies: `docker build -t egaillera/meteo-aviso-base -f Dockerfile_meteoaviso_base .`
-* Use the _egaillera/meteo-aviso-base_ image to build the final one via Dockerfile.azure
+* Use the _egaillera/meteo-aviso-base_ image to build the final one via Dockerfile: 
 
 ## arm images (for Raspberry Pi)
 * Use _dockerfiles/Dockerfile_rpi_python3` to build a base image with the Python3 environment: `docker build -t egaillera/rpi-python3 -f Dockerfile_rpi_python3 .`
 * Use _dockerfiles/Dockerfile_meteoaviso_base_rpi_ to build a base image with the MeteoAviso dependencies: `docker build -t egaillera/meteo-aviso-base-rpi -f Dockerfile_meteoaviso_base_rpi .`
-* User the _egaillera/meteo-aviso-base-rpi_ to build the final one via Dockerfile.rpi
+* Use the _egaillera/meteo-aviso-base-rpi_ image to build the final one via Dockerfile.rpi: `docker build -t meteo-aviso-be:latest -f Dockerfile.rpi .` from the _meteo-aviso-be_ folder
