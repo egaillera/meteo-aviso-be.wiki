@@ -7,6 +7,7 @@
 
 # Running in dev environment with Docker
 
+* Change the `server_name` in the `meteonginx` configuration file to localhost
 * Build the image file from the meteo-aviso-be directory: `docker build -t meteo-aviso-be:latest .`
 * Run the container as explained in the Home page
 
