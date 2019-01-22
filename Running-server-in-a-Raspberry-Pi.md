@@ -3,6 +3,7 @@ For this architecture, doesn't work the official Python and Postgres docker imag
 
 ### Installing Docker
 
+#### Removing previous installation
 In case Docker was installed before, we can uninstall it by:
 
 * Find out what is the package `dpkg -l | grep -i docker`
@@ -17,6 +18,18 @@ In case Docker was installed before, we can uninstall it by:
 * Remove images, containers, volumes: `sudo rm -rf /var/lib/docker`
 * Remove docker from apparmor.d:`sudo rm /etc/apparmor.d/docker`
 * Remove docker group: `sudo groupdel docker`
+
+#### Installing Docker
+* Just one command: `curl -fsSL get.docker.com -o get-docker.sh && sh get-docker.sh`
+
+#### Installing docker-compose
+* Install required packages:
+
+`apt update`
+
+`apt install -y python python-pip`
+
+* Install docker-compose from pip: `pip install docker-compose`
 
 ### Creating images manually
 
