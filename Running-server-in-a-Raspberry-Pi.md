@@ -1,6 +1,25 @@
 ## New images
 For this architecture, doesn't work the official Python and Postgres docker images. For Postgresql, there is one image that works: **tobi312/rpi-postgresql**
 
+### Installing Docker
+
+In case Docker was installed before, we can uninstall it by:
+
+* Find out what is the package `dpkg -l | grep -i docker`
+* For example for docker.io: 
+
+`sudo apt-get purge -y docker.io`
+
+`sudo apt-get autoremove -y --purge docker.io`
+
+`sudo apt-get autoclean`
+
+* Remove images, containers, volumes: `sudo rm -rf /var/lib/docker`
+* Remove docker from apparmor.d:`sudo rm /etc/apparmor.d/docker`
+* Remove docker group: `sudo groupdel docker`
+
+### Creating images manually
+
 But we need to build another one for the Flask server, using an ubuntu base image:
 * Use arm32v7/ubuntu as base image: `docker pull arm32v7/ubuntu`
 * Run the container: `docker run --name rpi-python3 -it arm32v7/ubuntu:latest /bin/bash`
