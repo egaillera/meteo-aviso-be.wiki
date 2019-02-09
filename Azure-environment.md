@@ -8,3 +8,7 @@ Got to https://portal.azure.com to login with your Microsoft account
 
 ### SSH access to virtual machine
 `ssh -l meteo -i ~/.ssh/id_rsa_meteo_azure meteoaviso.cloudapp.net `
+
+### Using docker-compose
+* Change `docker-compose.yaml` to version 2. Environment doesn't support version 3`
+* Copy manually the `meteonginx.conf` file. `docker cp meteonginx.conf meteo-aviso-nginx:/etc/nginx/conf.d/.`
