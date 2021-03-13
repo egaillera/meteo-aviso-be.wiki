@@ -7,7 +7,7 @@ To connect to Postgres database: `docker run -it --rm --link meteo-aviso-postgre
 To re-create the database:
 * Connect to the database container: `docker exec -it meteo-aviso-postgres /bin/bash`
 * Log in as postgres user: `su - postgres`
-* Connect to the database: `psql`
+* Connect to the database: `psql` or `psql -U meteo`
 * Delete the database: `drop database meteo;`
 * Create again the database: `create database meteo;`
 * Grant privileges to user meteo: `grant all privileges on database meteo to meteo;`
